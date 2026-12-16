@@ -200,6 +200,8 @@ were transcribed from the same RFC.
 
 ## Building and testing
 
+The [main Lake project](lakefile.lean) and [zlib conformance project](conformance/lakefile.lean) have separate build targets. The [inflate fuzz script](conformance/fuzz-inflate.sh) exercises the conformance project.
+
 ```bash
 lake build      # library + tests (kernel re-checks every proof)
 lake test       # run the native test suite
