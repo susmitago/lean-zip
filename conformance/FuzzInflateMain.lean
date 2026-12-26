@@ -4,9 +4,10 @@ import Conformance.FuzzInflate
 
 Runs `Conformance.FuzzInflate.runFuzzUntil` for a wall-clock budget read
 from the `LEAN_ZIP_FUZZ_SECONDS` environment variable (default 30
-seconds). The PRNG seed is read from `LEAN_ZIP_FUZZ_SEED` (default
-`0xdeadbeefcafef00d`). Exit code 0 on clean completion; any uncaught
-exception or sanitizer trap terminates with non-zero status.
+seconds). The PRNG seed is read from `LEAN_ZIP_FUZZ_SEED`, in decimal
+(default `0xdeadbeefcafef00d`; `fuzz-inflate.sh` also takes hex). Exit
+code 0 on clean completion; any uncaught exception or sanitizer trap
+terminates with non-zero status.
 
 Usage:
   conformance/fuzz-inflate.sh [seconds]

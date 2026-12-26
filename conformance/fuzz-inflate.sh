@@ -34,7 +34,7 @@ Arguments:
 
 Environment:
   LEAN_ZIP_FUZZ_SECONDS   wall-clock budget in seconds
-  LEAN_ZIP_FUZZ_SEED      64-bit PRNG seed (decimal)
+  LEAN_ZIP_FUZZ_SEED      64-bit PRNG seed (decimal, or hex with 0x)
 
 Exit codes:
   0    clean completion of the fuzz budget
@@ -66,6 +66,13 @@ fi
 SECONDS_ARG="${1:-}"
 if [[ -n "${SECONDS_ARG}" ]]; then
   export LEAN_ZIP_FUZZ_SECONDS="${SECONDS_ARG}"
+fi
+
+# The driver parses decimal only, and falls back to its default seed on
+# anything else.
+if [[ "${LEAN_ZIP_FUZZ_SEED:-}" == 0[xX]* ]]; then
+  LEAN_ZIP_FUZZ_SEED="$(printf '%u' "${LEAN_ZIP_FUZZ_SEED}")"
+  export LEAN_ZIP_FUZZ_SEED
 fi
 
 echo "[fuzz-inflate] lake -d conformance build fuzz_inflate"
